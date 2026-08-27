@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LYRA AI</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      background: #f7f7fb;
+      color: #222;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: #ffffff;
+      border-right: 1px solid #e5e5e5;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      margin-bottom: 35px;
+    }
+
+    .new-chat {
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #222;
+      color: white;
+      cursor: pointer;
+      font-size: 15px;
+      margin-bottom: 25px;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .menu button {
+      padding: 12px;
+      border: none;
+      background: transparent;
+      text-align: left;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .menu button:hover {
+      background: #f0f0f0;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: 65px;
+      background: white;
+      border-bottom: 1px solid #e5e5e5;
+      display: flex;
+      align-items: center;
+      padding: 0 25px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .chat {
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+    }
+
+    .welcome {
+      max-width: 700px;
+      margin: 80px auto;
+      text-align: center;
+    }
+
+    .welcome h1 {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .welcome p {
+      color: #777;
+      font-size: 17px;
+    }
+
+    .message {
+      max-width: 750px;
+      margin: 15px auto;
+      padding: 14px 18px;
+      border-radius: 14px;
+      line-height: 1.5;
+    }
+
+    .user {
+      background: #222;
+      color: white;
+    }
+
+    .ai {
+      background: white;
+      border: 1px solid #e5e5e5;
+    }
+
+    /* Input */
+    .input-area {
+      padding: 20px;
+      background: white;
+      border-top: 1px solid #e5e5e5;
+    }
+
+    .input-box {
+      max-width: 750px;
+      margin: auto;
+      display: flex;
+      gap: 10px;
+      background: #f5f5f5;
+      border: 1px solid #ddd;
+      border-radius: 15px;
+      padding: 8px;
+    }
+
+    .input-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      padding: 10px;
+      font-size: 15px;
+    }
+
+    .send {
+      border: none;
+      background: #222;
+      color: white;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .send:hover {
+      background: #444;
+    }
+
+    @media (max-width: 700px) {
+      .sidebar {
+        display: none;
+      }
+
+      .chat {
+        padding: 20px;
+      }
+
+      .welcome h1 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="logo">✦ LYRA</div>
+
+    <button class="new-chat" onclick="newChat()">
+      + New Chat
+    </button>
+
+    <div class="menu">
+      <button>💬 Chat</button>
+      <button>🧠 Think</button>
+      <button>📚 Learn</button>
+      <button>🎨 Create</button>
+      <button>🔎 Explore</button>
+      <button>📁 Projects</button>
+    </div>
+
+  </aside>
+
+
+  <!-- Main App -->
+  <main class="main">
+
+    <header class="topbar">
+      LYRA AI
+    </header>
+
+    <section class="chat" id="chat">
+
+      <div class="welcome" id="welcome">
+        <h1>Hello, I'm Lyra ✦</h1>
+        <p>
+          Your AI for thinking, learning, creating and exploring.
+        </p>
+      </div>
+
+    </section>
+
+
+    <!-- Input -->
+    <div class="input-area">
+
+      <div class="input-box">
+
+        <input
+          id="userInput"
+          type="text"
+          placeholder="Ask Lyra anything..."
+          onkeydown="handleEnter(event)"
+        >
+
+        <button class="send" onclick="sendMessage()">
+          ↑
+        </button>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <script>
+
+    function sendMessage() {
+
+      const input = document.getElementById("userInput");
+      const chat = document.getElementById("chat");
+      const welcome = document.getElementById("welcome");
+
+      const text = input.value.trim();
+
+      if (text === "") return;
+
+      // Remove welcome message
+      if (welcome) {
+        welcome.remove();
+      }
+
+      // User message
+      const userMessage = document.createElement("div");
+      userMessage.className = "message user";
+      userMessage.innerText = text;
+
+      chat.appendChild(userMessage);
+
+      input.value = "";
+
+      // Temporary AI response
+      setTimeout(() => {
+
+        const aiMessage = document.createElement("div");
+        aiMessage.className = "message ai";
+
+        aiMessage.innerText =
+          "Hi! I'm Lyra ✦ I'm not connected to an AI model yet, but soon I'll be able to answer this for you!";
+
+        chat.appendChild(aiMessage);
+
+        chat.scrollTop = chat.scrollHeight;
+
+      }, 700);
+
+    }
+
+
+    function handleEnter(event) {
+
+      if (event.key === "Enter") {
+        sendMessage();
+      }
+
+    }
+
+
+    function newChat() {
+
+      const chat = document.getElementById("chat");
+
+      chat.innerHTML = `
+        <div class="welcome" id="welcome">
+          <h1>Hello, I'm Lyra ✦</h1>
+          <p>
+            Your AI for thinking, learning, creating and exploring.
+          </p>
+        </div>
+      `;
+
+    }
+
+  </script>
+
+</body>
+</html>
